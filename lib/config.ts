@@ -3,7 +3,9 @@ function normalizeBaseUrl(raw: string | undefined) {
   if (!value) return "";
   const withProtocol = /^https?:\/\//i.test(value) ? value : `https://${value}`;
   const trimmed = withProtocol.replace(/\/$/, "");
-  return trimmed.endsWith("/v0/management") ? trimmed : `${trimmed}/v0/management`;
+  // Accept an explicit /v0/management or /v8/management suffix so the
+  // deployment can switch management API versions via env var only.
+  return /\/(v0|v8)\/management$/.test(trimmed) ? trimmed : `${trimmed}/v0/management`;
 }
 
 const baseUrl = normalizeBaseUrl(process.env.CLIPROXY_API_BASE_URL);

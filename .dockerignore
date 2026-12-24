@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Dockerfile
+.dockerignore
+NORTHFLANK.md
+northflank.patch
